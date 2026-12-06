@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tableau de bord d'analyse et de prédiction des prix des produits alimentaires au Bénin.">
+  <title>BENIN DATA INSIGHTS | Prix alimentaires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">BD</span>
+        <span><strong>BENIN DATA</strong><small>INSIGHTS</small></span>
+      </a>
+      <div class="side-label">ESPACE ANALYTIQUE</div>
+      <a class="nav-link active" href="#dashboard"><span>▦</span> Tableau de bord</a>
+      <a class="nav-link" href="#analysis"><span>⌁</span> Analyse des prix</a>
+      <a class="nav-link" href="#forecast"><span>◷</span> Prévisions</a>
+      <a class="nav-link" href="#data"><span>⇧</span> Importer des données</a>
+      <div class="sidebar-bottom">
+        <div class="mini-status"><span class="status-dot"></span><span>Données de démonstration</span></div>
+        <p>Un projet éducatif de Data Science consacré aux marchés béninois.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">DATA SCIENCE · BÉNIN</div>
+          <h1>Marché alimentaire</h1>
+          <p class="muted">Comprendre les prix aujourd'hui, explorer les tendances de demain.</p>
+        </div>
+        <div class="top-actions">
+          <span class="date-chip" id="today-label">Tableau de bord</span>
+          <div class="avatar">BI</div>
+        </div>
+      </header>
+
+      <section class="intro-banner">
+        <div>
+          <span class="banner-kicker">OBSERVATOIRE DES PRIX</span>
+          <h2>Les données racontent<br><em>l'économie du quotidien.</em></h2>
+          <p>Explore les prix des produits essentiels et observe leur évolution sur différents marchés.</p>
+          <a href="#analysis" class="banner-button">Explorer les analyses <span>↗</span></a>
+        </div>
+        <div class="banner-art" aria-hidden="true">
+          <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
+          <div class="market-card"><span>FCFA</span><strong>₣</strong><small>DATA · MARCHÉS</small></div>
+          <div class="floating-tag tag-top">+ Analyse</div><div class="floating-tag tag-bottom">Prévision ↗</div>
+        </div>
+      </section>
+
+      <section class="section-block" id="dashboard">
+        <div class="section-heading">
+          <div><div class="eyebrow">VUE D'ENSEMBLE</div><h2>Indicateurs clés</h2></div>
+          <div class="filter-inline"><label for="market-filter">Marché</label><select id="market-filter"><option value="Tous">Tous les marchés</option></select></div>
+        </div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-top"><span>Prix moyen observé</span><span class="kpi-icon">₣</span></div><strong id="avg-price">—</strong><small>FCFA · toutes observations filtrées</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Produit le plus cher</span><span class="kpi-icon orange">↗</span></div><strong class="kpi-text" id="highest-product">—</strong><small id="highest-price">Prix moyen par produit</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Produit le moins cher</span><span class="kpi-icon green">↘</span></div><strong class="kpi-text" id="lowest-product">—</strong><small id="lowest-price">Prix moyen par produit</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Observations</span><span class="kpi-icon purple">▤</span></div><strong id="observation-count">—</strong><small>Enregistrements dans le jeu de données</small></article>
+        </div>
+      </section>
+
+      <section class="section-block" id="analysis">
+        <div class="section-heading">
+          <div><div class="eyebrow">EXPLORATION DES DONNÉES</div><h2>Analyser les prix</h2></div>
+          <div class="filter-inline"><label for="product-filter">Produit</label><select id="product-filter"><option value="Tous">Tous les produits</option></select></div>
+        </div>
+        <div class="chart-grid">
+          <article class="panel chart-panel large-panel">
+            <div class="panel-heading"><div><h3>Évolution des prix</h3><p>Prix moyen mensuel · FCFA</p></div><span class="chart-badge">Tendance</span></div>
+            <div class="chart-wrap"><canvas id="trendChart" aria-label="Graphique de l'évolution des prix"></canvas></div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h3>Comparaison des produits</h3><p>Prix moyen observé · FCFA</p></div></div>
+            <div class="chart-wrap"><canvas id="productChart" aria-label="Comparaison des prix par produit"></canvas></div>
+          </article>
+        </div>
+        <article class="panel table-panel">
+          <div class="panel-heading"><div><h3>Dernières observations</h3><p>Extrait des données utilisées dans l'analyse</p></div><span class="table-count" id="table-count">0 lignes</span></div>
+          <div class="table-scroll"><table><thead><tr><th>Date</th><th>Produit</th><th>Marché</th><th class="right">Prix (FCFA)</th></tr></thead><tbody id="data-table"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="section-block" id="forecast">
+        <div class="section-heading"><div><div class="eyebrow">MACHINE LEARNING · INITIATION</div><h2>Explorer une prévision</h2></div></div>
+        <div class="forecast-layout">
+          <article class="panel forecast-info">
+            <span class="forecast-icon">✳</span>
+            <h3>Que pourrait coûter ce produit ?</h3>
+            <p>Une régression linéaire simple prolonge la tendance observée dans les données. C'est une démonstration pédagogique, pas une garantie de prix futur.</p>
+            <label for="forecast-product">Choisir un produit</label>
+            <select id="forecast-product"></select>
+            <label for="forecast-market">Choisir un marché</label>
+            <select id="forecast-market"></select>
+            <button id="forecast-button" class="primary-button">Calculer la prévision <span>→</span></button>
+            <p class="fine-print">La qualité dépend du nombre et de la fiabilité des observations historiques.</p>
+          </article>
+          <article class="panel forecast-result">
+            <div class="result-top"><div><div class="eyebrow">ESTIMATION INDICATIVE</div><h3>Projection des 3 prochains mois</h3></div><span class="model-pill">Régression linéaire</span></div>
+            <div id="forecast-empty" class="empty-state"><span>⌁</span><strong>Prêt à analyser</strong><p>Sélectionne un produit et un marché, puis lance le calcul.</p></div>
+            <div id="forecast-output" hidden>
+              <div class="prediction-highlight"><span>Prix estimé au prochain mois</span><strong id="next-price">—</strong><small id="forecast-caption">—</small></div>
+              <div id="prediction-list" class="prediction-list"></div>
+              <div class="method-note" id="method-note"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="data">
+        <div class="section-heading"><div><div class="eyebrow">PERSONNALISER L'ANALYSE</div><h2>Importer tes données</h2></div></div>
+        <article class="panel upload-panel">
+          <div class="upload-symbol">⇧</div>
+          <div class="upload-copy"><h3>Utiliser ton propre fichier CSV</h3><p>Importe un fichier contenant les colonnes <code>date</code>, <code>produit</code>, <code>marche</code> et <code>prix_fcfa</code>. Les graphiques seront recalculés dans ton navigateur.</p><small>Format attendu : CSV · séparateur virgule ou point-virgule · encodage UTF-8</small></div>
+          <label class="upload-button" for="csv-file">Choisir un fichier <span>＋</span></label>
+          <input type="file" id="csv-file" accept=".csv,text/csv" hidden>
+          <div id="upload-message" class="upload-message" role="status"></div>
+          <a class="sample-link" href="data/prix_demo.csv" download>Télécharger le fichier de démonstration ↓</a>
+        </article>
+        <div class="notice"><strong>À savoir :</strong> les données fournies avec le site sont fictives et servent uniquement à tester les fonctionnalités. Pour une étude réelle, collecte des prix datés auprès de sources fiables et conserve la provenance de chaque observation.</div>
+      </section>
+
+      <footer><span>BENIN DATA INSIGHTS</span><span>Projet pédagogique · Data Science</span><a href="#dashboard">Retour en haut ↑</a></footer>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
