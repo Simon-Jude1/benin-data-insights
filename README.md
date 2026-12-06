@@ -28,7 +28,7 @@ Exemple :
 Le séparateur virgule ou point-virgule est accepté. Le site accepte les fichiers CSV UTF-8.
 
 ## Important : données de démonstration
-Le fichier `data/prix_demo.csv` contient des valeurs fictives créées pour tester le tableau de bord. Elles ne représentent pas les prix réellement observés au Bénin. Remplace-les par des relevés fiables avant toute analyse ou publication de conclusions.
+Le fichier `prix_demo.csv` contient des valeurs fictives créées pour tester le tableau de bord. Elles ne représentent pas les prix réellement observés au Bénin. Remplace-les par des relevés fiables avant toute analyse ou publication de conclusions.
 
 ## À propos de la prévision
 Le module de prévision applique une régression linéaire simple aux moyennes mensuelles. Il s'agit d'une démonstration pédagogique : elle ne tient pas compte de la saisonnalité, de l'inflation, des ruptures d'approvisionnement ou d'autres variables explicatives. Les projections ne constituent pas des prévisions officielles.
